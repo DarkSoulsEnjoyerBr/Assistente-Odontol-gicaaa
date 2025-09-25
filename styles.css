@@ -1,0 +1,260 @@
+/* Importação de fonte do Google Fonts para um visual mais moderno */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif; /* Usando a nova fonte */
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(to right, #a8dadc, #457b9d); /* Gradiente de azul para o fundo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #1d3557; /* Azul escuro para o texto principal */
+    overflow: hidden; /* Para evitar scroll indesejado se houver gradiente */
+}
+
+.chat-container {
+    background-color: rgba(255, 255, 255, 0.95); /* Fundo branco semitransparente para o container */
+    border-radius: 18px; /* Cantos mais arredondados */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25); /* Sombra mais pronunciada */
+    padding: 35px;
+    text-align: center;
+    width: 90%;
+    max-width: 650px; /* Um pouco mais largo */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px; /* Espaçamento maior entre elementos */
+    position: relative;
+    z-index: 1; /* Garante que o chat fique acima do fundo */
+    overflow: hidden; /* Para garantir que o border-radius funcione com os filhos */
+}
+
+h1 {
+    color: #1d3557; /* Azul escuro principal para o título */
+    margin-bottom: 25px;
+    font-size: 2.8em; /* Título maior */
+    font-weight: 700; /* Mais negrito */
+    letter-spacing: 0.5px; /* Leve espaçamento entre letras */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05); /* Sutil sombra no texto */
+}
+
+.conversation-display {
+    width: 100%;
+    height: 450px; /* Altura um pouco maior */
+    border: 1px solid #a8dadc; /* Borda em azul claro */
+    border-radius: 12px; /* Cantos arredondados */
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Espaçamento entre mensagens */
+    background-color: #f1faee; /* Fundo bem clarinho para a área de mensagens */
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05); /* Sombra interna sutil */
+}
+
+/* Scrollbar styling */
+.conversation-display::-webkit-scrollbar {
+    width: 8px;
+}
+.conversation-display::-webkit-scrollbar-track {
+    background: #f1faee; /* Cor do track da scrollbar */
+    border-radius: 10px;
+}
+.conversation-display::-webkit-scrollbar-thumb {
+    background: #a8dadc; /* Azul claro para o thumb da scrollbar */
+    border-radius: 10px;
+}
+.conversation-display::-webkit-scrollbar-thumb:hover {
+    background: #457b9d; /* Azul mais escuro no hover */
+}
+
+.message {
+    max-width: 85%; /* Mensagens um pouco mais largas */
+    padding: 12px 18px; /* Mais padding */
+    border-radius: 20px; /* Mais arredondado */
+    word-wrap: break-word;
+    font-size: 1.05em; /* Fonte ligeiramente maior */
+    line-height: 1.5; /* Espaçamento entre linhas */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); /* Sombra sutil para destacar os balões */
+}
+
+.bot-message {
+    background-color: #457b9d; /* Azul médio/escuro para o bot */
+    color: white;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px; /* Canto um pouco menos reto */
+}
+
+.user-message {
+    background-color: #a8dadc; /* Azul claro para o usuário */
+    color: #1d3557; /* Texto azul escuro no balão claro */
+    align-self: flex-end;
+    border-bottom-right-radius: 5px; /* Canto um pouco menos reto */
+}
+
+.choices-area {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px; /* Espaçamento maior entre os botões */
+    margin-top: 20px;
+}
+
+.choice-button, .action-button {
+    background-color: #1d3557; /* Azul escuro para botões de ação */
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px; /* Cantos arredondados */
+    cursor: pointer;
+    font-size: 1.1em; /* Fonte maior */
+    font-weight: 600; /* Mais negrito */
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Sombra mais proeminente */
+    flex-grow: 1; /* Permite que os botões cresçam */
+    max-width: calc(50% - 6px); /* Dois botões por linha na maioria dos casos */
+    min-width: 180px; /* Largura mínima para botões */
+}
+
+.choice-button:hover, .action-button:hover {
+    background-color: #457b9d; /* Azul médio no hover */
+    transform: translateY(-3px); /* Efeito de elevação */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Sombra maior no hover */
+}
+
+.choice-button:active, .action-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.action-button {
+    background-color: #e63946; /* Um vermelho/vinho para o botão de reiniciar (contraste) */
+    margin-top: 25px;
+    width: auto;
+    max-width: 250px; /* Largura para o botão de reiniciar */
+}
+
+.action-button:hover {
+    background-color: #d62828; /* Vermelho mais escuro no hover */
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.7); /* Fundo mais escuro para o modal */
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px); /* Efeito de desfoque no fundo do modal */
+}
+
+.modal-content {
+    background-color: #ffffff;
+    margin: auto;
+    padding: 35px;
+    border: none; /* Remove a borda padrão */
+    border-radius: 15px;
+    width: 80%;
+    max-width: 450px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    position: relative;
+    text-align: center;
+    color: #1d3557;
+}
+
+.modal-content p {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 1.3em;
+    font-weight: 600;
+}
+
+.modal-content .action-button {
+    background-color: #457b9d; /* Azul para o botão OK do modal */
+    padding: 10px 25px;
+    font-size: 1.1em;
+    max-width: 120px;
+    margin: 0 auto;
+}
+.modal-content .action-button:hover {
+    background-color: #1d3557; /* Azul escuro no hover do botão OK */
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .chat-container {
+        padding: 25px;
+        width: 95%;
+    }
+    h1 {
+        font-size: 2.2em;
+    }
+    .conversation-display {
+        height: 350px;
+        padding: 15px;
+    }
+    .message {
+        max-width: 90%;
+        font-size: 1em;
+    }
+    .choice-button {
+        max-width: 100%; /* Botões de escolha em coluna total */
+        min-width: unset; /* Remove largura mínima */
+    }
+    .action-button {
+        max-width: 200px;
+    }
+    .modal-content {
+        padding: 25px;
+        width: 90%;
+    }
+    .modal-content p {
+        font-size: 1.1em;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+    .chat-container {
+        padding: 20px;
+        gap: 15px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    .conversation-display {
+        height: 280px;
+        gap: 8px;
+    }
+    .message {
+        padding: 10px 15px;
+        font-size: 0.95em;
+    }
+    .choice-button, .action-button {
+        padding: 10px 15px;
+        font-size: 1em;
+    }
+    .action-button {
+        margin-top: 20px;
+    }
+    .modal-content {
+        padding: 20px;
+    }
+    .modal-content p {
+        font-size: 1em;
+    }
+    .modal-content .action-button {
+        font-size: 0.9em;
+    }
+}
